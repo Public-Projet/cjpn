@@ -21,7 +21,7 @@
       <!-- Stats -->
       <div
         class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 mb-6 flex items-center gap-4 text-sm text-gray-600">
-        <span class="font-bold text-gray-900">{{ eventsList.length }}</span> événements total
+        <span class="font-bold text-gray-900">{{ eventsList?.length || 0 }}</span> événements total
         <span class="text-gray-300">|</span>
         <span>À venir: <b>{{ upcomingCount }}</b></span>
       </div>
@@ -98,8 +98,8 @@
     <!-- Modal -->
     <ModalEvent v-model="showModal" :event="selectedEvent" @save="handleSave" />
     <CommonConfirmModal v-model="showConfirmModal" title="Supprimer l'événement"
-      message="Êtes-vous sûr de vouloir supprimer cet événement ? Cette action est irréversible." confirm-text="Supprimer"
-      @confirm="confirmDelete" />
+      message="Êtes-vous sûr de vouloir supprimer cet événement ? Cette action est irréversible."
+      confirm-text="Supprimer" @confirm="confirmDelete" />
   </div>
 </template>
 

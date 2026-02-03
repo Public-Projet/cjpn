@@ -63,7 +63,8 @@
           <div class="p-6 border-b border-gray-100 bg-gray-50/50">
             <h3 class="font-bold text-gray-800">Invitations en attente</h3>
           </div>
-          <div v-if="data?.invitations.length === 0" class="p-8 text-center text-gray-500 text-sm">
+          <div v-if="!data?.invitations || data?.invitations.length === 0"
+            class="p-8 text-center text-gray-500 text-sm">
             Aucune invitation en attente.
           </div>
           <div v-else class="divide-y divide-gray-100">
@@ -108,11 +109,11 @@
           <div class="space-y-3">
             <div class="flex justify-between text-sm">
               <span class="text-gray-500">Admins actifs</span>
-              <span class="font-bold text-gray-900">{{ data?.users.length || 0 }}</span>
+              <span class="font-bold text-gray-900">{{ data?.users?.length || 0 }}</span>
             </div>
             <div class="flex justify-between text-sm">
               <span class="text-gray-500">Invitations</span>
-              <span class="font-bold text-gray-900">{{ data?.invitations.length || 0 }}</span>
+              <span class="font-bold text-gray-900">{{ data?.invitations?.length || 0 }}</span>
             </div>
           </div>
         </div>

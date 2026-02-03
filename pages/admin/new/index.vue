@@ -21,7 +21,7 @@
       <!-- Stats / Filter -->
       <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 mb-6 flex items-center justify-between">
         <div class="flex items-center gap-2 text-sm text-gray-600">
-          <span class="font-bold text-gray-900">{{ newsList.length }}</span> articles publiés
+          <span class="font-bold text-gray-900">{{ newsList?.length || 0 }}</span> articles publiés
         </div>
       </div>
 
@@ -82,7 +82,7 @@
                   </div>
                 </td>
               </tr>
-              <tr v-if="newsList.length === 0">
+              <tr v-if="!newsList || newsList.length === 0">
                 <td colspan="4" class="px-6 py-12 text-center text-gray-500">
                   Aucune actualité trouvée. Commencez par en ajouter une !
                 </td>
