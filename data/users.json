@@ -1,0 +1,16 @@
+[
+    {
+        "email": "steveasterafovo@gmail.com",
+        "name": "Steve Aster",
+        "surname": "AFOVO",
+        "password": "792368748c329c7b1938df402a5a867a:a0a5d717678446cbd041ff30522be71603753692f597f0e2214b7565d0f26f0132f07d459c5d952edb99166306fcf93431e1927a876c7f392eec38035a1adbcd",
+        "role": "super_admin"
+    },
+    {
+        "email": "docsclients10@gmail.com",
+        "password": "e212d98237dc33f784e916c226d2474b:b7f74140cb5e118e89a0d1c62170cbc92653bc3b6382b789f8b72054d76d7f6883874bbdf937f36dbd237776631a407295bd89348bd2842d04a16a309",
+        "name": "Docs ",
+        "surname": "Clients",
+        "role": "admin"
+    }
+]

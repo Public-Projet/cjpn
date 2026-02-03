@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #eee; border-radius: 10px; }
+        .header { background: #2E7D32; color: white; padding: 20px; text-align: center; border-radius: 10px 10px 0 0; }
+        .content { padding: 20px; }
+        .footer { text-align: center; font-size: 12px; color: #777; margin-top: 20px; }
+        .ticket { display: inline-block; background: #e8f5e9; color: #1b5e20; padding: 5px 10px; border-radius: 5px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Message Reçu - CJPN</h1>
+        </div>
+        <div class="content">
+            <p>Bonjour <strong><%= name %></strong>,</p>
+            <p>Nous avons bien reçu votre message concernant : <strong>"<%= subject %>"</strong>.</p>
+            <p>Notre équipe va l'étudier et reviendra vers vous dans les plus brefs délais.</p>
+            <p>Votre numéro de ticket est : <span class="ticket"><%= ticketNumber %></span></p>
+            <p>Merci pour votre intérêt pour le Creuset des Jeunes de Porto-Novo.</p>
+        </div>
+        <div class="footer">
+            <p>&copy; <%= new Date().getFullYear() %> CJPN - Tous droits réservés.</p>
+        </div>
+    </div>
+</body>
+</html>

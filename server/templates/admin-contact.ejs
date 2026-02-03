@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      font-family: sans-serif;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      border: 1px solid #eee;
+      border-radius: 10px;
+    }
+
+    .header {
+      background: #1565C0;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .content {
+      padding: 20px;
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+
+    .label {
+      font-weight: bold;
+      color: #555;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #777;
+      margin-top: 20px;
+    }
+
+    .ticket {
+      font-family: monospace;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Nouveau message de contact</h1>
+    </div>
+    <div class="content">
+      <p>Un nouveau message a été envoyé via le formulaire de contact du site.</p>
+      <div class="field">
+        <span class="label">Ticket :</span> <span class="ticket">
+          <%= ticketNumber %>
+        </span>
+      </div>
+      <div class="field">
+        <span class="label">Nom :</span>
+        <%= name %>
+      </div>
+      <div class="field">
+        <span class="label">Email :</span>
+        <%= email %>
+      </div>
+      <div class="field">
+        <span class="label">Sujet :</span>
+        <%= subject %>
+      </div>
+      <div class="field">
+        <span class="label">Message :</span><br>
+        <div style="background: #f9f9f9; padding: 10px; border-radius: 5px; white-space: pre-wrap;">
+          <%= message %>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <p>Ce message a été généré automatiquement par le site CJPN.</p>
+    </div>
+  </div>
+</body>
+
+</html>

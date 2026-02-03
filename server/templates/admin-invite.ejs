@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invitation Administrative - CJPN</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .header {
+      background: #00813d;
+      color: white;
+      padding: 30px;
+      text-align: center;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .content {
+      background: #ffffff;
+      padding: 30px;
+      border: 1px solid #eeeeee;
+      border-radius: 0 0 10px 10px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 15px 30px;
+      background: #00813d;
+      color: white !important;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #999;
+      margin-top: 20px;
+    }
+
+    .highlight {
+      color: #00813d;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Bienvenue au CJPN</h1>
+    </div>
+    <div class="content">
+      <p>Bonjour,</p>
+      <p>Vous avez été invité à rejoindre l'équipe administrative du <strong>Creuset des Jeunes de Porto-Novo
+          (CJPN)</strong>.</p>
+      <p>En tant qu'administrateur, vous pourrez gérer les actualités, les évènements, et l'ensemble des contenus de la
+        plateforme officielle.</p>
+      <p>Pour activer votre compte, veuillez cliquer sur le bouton ci-dessous :</p>
+      <div style="text-align: center;">
+        <a href="<%= inviteUrl %>" class="button">Activer mon compte</a>
+      </div>
+      <p style="font-size: 14px; margin-top: 30px; color: #666;">
+        Note : Ce lien est valide pendant <span class="highlight">48 heures</span>. Après ce délai, il expirera
+        automatiquement.
+      </p>
+      <p>Si vous n'êtes pas à l'origine de cette demande, vous pouvez ignorer cet e-mail.</p>
+      <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+      <p>À bientôt,<br>L'équipe CJPN</p>
+    </div>
+    <div class="footer">
+      <p>© 2026 CJPN - Creuset des Jeunes de Porto-Novo<br>Porto-Novo, Bénin</p>
+    </div>
+  </div>
+</body>
+
+</html>

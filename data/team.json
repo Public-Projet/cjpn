@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "name": "David M. AHOUANDJINOU",
+    "role": "Coordonnateur ",
+    "bio": "Passionné par le développement communautaire.",
+    "image": "/images/team/president.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Arnel KOUTCHICA",
+    "role": "Secrétaire-Rapporteur",
+    "bio": "Engagée pour l'autonomisation des femmes et la culture.",
+    "image": "/images/team/vice-presidente.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Edelmence TOLITOHO",
+    "role": "Chargée de projets",
+    "bio": "Organisateur hors pair.",
+    "image": "/images/team/secretaire.jpg"
+  }
+]

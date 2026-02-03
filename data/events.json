@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "title": "Journée de reboisement communautaire",
+    "date": "2026-01-08",
+    "time": "08:00",
+    "location": "Forêt sacrée de Porto-Novo",
+    "description": "Grande opération de reboisement avec plantation de 500 arbres. Venez participer à cette action pour l'environnement !",
+    "image": "https://media.istockphoto.com/id/1308087213/fr/photo/jardin-anglais-de-chalet-darri%C3%A8re-cour-usine-fleurissante-color%C3%A9e-et-pelouse-verte-dherbe.jpg?s=612x612&w=0&k=20&c=0Lc0EKEUmqS00pwbc89KHdXwdqB6VwdFfvDP7qnUoAI=",
+    "category": "Environnement"
+  },
+  {
+    "id": 3,
+    "title": "Festival culturel de la jeunesse",
+    "date": "2026-04-20",
+    "time": "14:00",
+    "location": "Place Bayol, Porto-Novo",
+    "description": "Célébrons notre culture à travers la danse, la musique, le théâtre et les arts visuels. Tous les talents sont les bienvenus !",
+    "image": "/images/events/festival.jpg",
+    "category": "Culture"
+  }
+]
