@@ -13,9 +13,14 @@ export default defineEventHandler(async (event) => {
   if (userMatch && verifyPassword(password, userMatch.password)) {
     // Upgrade password security if it was plain text or needs rehash
     if (!userMatch.password.includes(':')) {
-      userMatch.password = hashPassword(password)
-      users[userIndex] = userMatch
-      saveUsers(users)
+      try {
+        userMatch.password = hashPassword(password)
+        users[userIndex] = userMatch
+        saveUsers(users)
+      } catch (writeError) {
+        console.error('[Login] Failed to auto-update password hash:', writeError)
+        // Continue login anyway even if write fails
+      }
     }
 
     const user = {

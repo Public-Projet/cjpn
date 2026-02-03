@@ -7,6 +7,8 @@ const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
 // Path to data directory - adjusting to project root
+// In development, process.cwd() is project root.
+// In production (bundled), we need to ensure we can find the data dir.
 const dataDir = path.resolve(process.cwd(), 'data')
 const newsFile = path.join(dataDir, 'news.json')
 const eventsFile = path.join(dataDir, 'events.json')
@@ -21,12 +23,26 @@ const historyFile = path.join(dataDir, 'history.json')
 const invitationsFile = path.join(dataDir, 'invitations.json')
 const termsFile = path.join(dataDir, 'terms.json')
 
+// Helper to safely write JSON
+const safeWrite = (filePath: string, data: any) => {
+  try {
+    if (!fs.existsSync(dataDir)) {
+      fs.mkdirSync(dataDir, { recursive: true })
+    }
+    fs.writeFileSync(filePath, JSON.stringify(data, null, 4), 'utf-8')
+    return true
+  } catch (error) {
+    console.error(`[Storage] Failed to write to ${filePath}:`, error)
+    return false
+  }
+}
+
 export const getNews = () => {
   if (!fs.existsSync(newsFile)) {
     return []
   }
-  const data = fs.readFileSync(newsFile, 'utf-8')
   try {
+    const data = fs.readFileSync(newsFile, 'utf-8')
     return JSON.parse(data)
   } catch (e) {
     return []
@@ -34,18 +50,15 @@ export const getNews = () => {
 }
 
 export const saveNews = (news: any[]) => {
-  if (!fs.existsSync(dataDir)) {
-    fs.mkdirSync(dataDir, { recursive: true })
-  }
-  fs.writeFileSync(newsFile, JSON.stringify(news, null, 4), 'utf-8')
+  return safeWrite(newsFile, news)
 }
 
 export const getEvents = () => {
   if (!fs.existsSync(eventsFile)) {
     return []
   }
-  const data = fs.readFileSync(eventsFile, 'utf-8')
   try {
+    const data = fs.readFileSync(eventsFile, 'utf-8')
     return JSON.parse(data)
   } catch (e) {
     return []
@@ -53,18 +66,15 @@ export const getEvents = () => {
 }
 
 export const saveEvents = (events: any[]) => {
-  if (!fs.existsSync(dataDir)) {
-    fs.mkdirSync(dataDir, { recursive: true })
-  }
-  fs.writeFileSync(eventsFile, JSON.stringify(events, null, 4), 'utf-8')
+  return safeWrite(eventsFile, events)
 }
 
 export const getGallery = () => {
   if (!fs.existsSync(galleryFile)) {
     return []
   }
-  const data = fs.readFileSync(galleryFile, 'utf-8')
   try {
+    const data = fs.readFileSync(galleryFile, 'utf-8')
     return JSON.parse(data)
   } catch (e) {
     return []
@@ -72,18 +82,15 @@ export const getGallery = () => {
 }
 
 export const saveGallery = (gallery: any[]) => {
-  if (!fs.existsSync(dataDir)) {
-    fs.mkdirSync(dataDir, { recursive: true })
-  }
-  fs.writeFileSync(galleryFile, JSON.stringify(gallery, null, 4), 'utf-8')
+  return safeWrite(galleryFile, gallery)
 }
 
 export const getParticipations = () => {
   if (!fs.existsSync(participationsFile)) {
     return []
   }
-  const data = fs.readFileSync(participationsFile, 'utf-8')
   try {
+    const data = fs.readFileSync(participationsFile, 'utf-8')
     return JSON.parse(data)
   } catch (e) {
     return []
@@ -91,18 +98,19 @@ export const getParticipations = () => {
 }
 
 export const saveParticipations = (participations: any[]) => {
-  if (!fs.existsSync(dataDir)) {
-    fs.mkdirSync(dataDir, { recursive: true })
-  }
-  fs.writeFileSync(participationsFile, JSON.stringify(participations, null, 4), 'utf-8')
+  return safeWrite(participationsFile, participations)
 }
 
 export const getPartners = () => {
   if (!fs.existsSync(partnersFile)) {
-    return []
+    // Fallback for partners
+    return [
+      { id: 1, name: 'Mairie de Porto-Novo', logo: 'https://placehold.co/200x100/2E7D32/white?text=Mairie+Porto-Novo', website: 'https://villedemaitresse.bj' },
+      { id: 2, name: 'Ministère de la Jeunesse', logo: 'https://placehold.co/200x100/2E7D32/white?text=MTFP', website: 'https://travail.gouv.bj' }
+    ]
   }
-  const data = fs.readFileSync(partnersFile, 'utf-8')
   try {
+    const data = fs.readFileSync(partnersFile, 'utf-8')
     return JSON.parse(data)
   } catch (e) {
     return []
@@ -110,18 +118,15 @@ export const getPartners = () => {
 }
 
 export const savePartners = (partners: any[]) => {
-  if (!fs.existsSync(dataDir)) {
-    fs.mkdirSync(dataDir, { recursive: true })
-  }
-  fs.writeFileSync(partnersFile, JSON.stringify(partners, null, 4), 'utf-8')
+  return safeWrite(partnersFile, partners)
 }
 
 export const getContacts = () => {
   if (!fs.existsSync(contactsFile)) {
     return []
   }
-  const data = fs.readFileSync(contactsFile, 'utf-8')
   try {
+    const data = fs.readFileSync(contactsFile, 'utf-8')
     return JSON.parse(data)
   } catch (e) {
     return []
@@ -129,10 +134,7 @@ export const getContacts = () => {
 }
 
 export const saveContacts = (contacts: any[]) => {
-  if (!fs.existsSync(dataDir)) {
-    fs.mkdirSync(dataDir, { recursive: true })
-  }
-  fs.writeFileSync(contactsFile, JSON.stringify(contacts, null, 4), 'utf-8')
+  return safeWrite(contactsFile, contacts)
 }
 
 export const getStats = () => {
@@ -143,8 +145,8 @@ export const getStats = () => {
       { value: '3', label: 'Ans d\'action' }
     ]
   }
-  const data = fs.readFileSync(statsFile, 'utf-8')
   try {
+    const data = fs.readFileSync(statsFile, 'utf-8')
     return JSON.parse(data)
   } catch (e) {
     return []
@@ -152,17 +154,14 @@ export const getStats = () => {
 }
 
 export const saveStats = (stats: any[]) => {
-  if (!fs.existsSync(dataDir)) {
-    fs.mkdirSync(dataDir, { recursive: true })
-  }
-  fs.writeFileSync(statsFile, JSON.stringify(stats, null, 4), 'utf-8')
+  return safeWrite(statsFile, stats)
 }
 
 export const getUsers = () => {
   let users: any[] = []
   if (fs.existsSync(usersFile)) {
-    const data = fs.readFileSync(usersFile, 'utf-8')
     try {
+      const data = fs.readFileSync(usersFile, 'utf-8')
       users = JSON.parse(data)
     } catch (e) {
       users = []
@@ -193,18 +192,18 @@ export const getUsers = () => {
 }
 
 export const saveUsers = (users: any[]) => {
-  if (!fs.existsSync(dataDir)) {
-    fs.mkdirSync(dataDir, { recursive: true })
-  }
-  fs.writeFileSync(usersFile, JSON.stringify(users, null, 4), 'utf-8')
+  return safeWrite(usersFile, users)
 }
 
 export const getTeam = () => {
   if (!fs.existsSync(teamFile)) {
-    return []
+    // Fallback team
+    return [
+      { id: 1, name: 'Président CJPN', role: 'Direction', bio: 'Engagé pour la jeunesse.' }
+    ]
   }
-  const data = fs.readFileSync(teamFile, 'utf-8')
   try {
+    const data = fs.readFileSync(teamFile, 'utf-8')
     return JSON.parse(data)
   } catch (e) {
     return []
@@ -212,18 +211,18 @@ export const getTeam = () => {
 }
 
 export const saveTeam = (team: any[]) => {
-  if (!fs.existsSync(dataDir)) {
-    fs.mkdirSync(dataDir, { recursive: true })
-  }
-  fs.writeFileSync(teamFile, JSON.stringify(team, null, 4), 'utf-8')
+  return safeWrite(teamFile, team)
 }
 
 export const getHistory = () => {
   if (!fs.existsSync(historyFile)) {
-    return []
+    // Fallback history
+    return [
+      { year: '2022', title: 'Création', description: 'Naissance du Creuset des Jeunes de Porto-Novo.' }
+    ]
   }
-  const data = fs.readFileSync(historyFile, 'utf-8')
   try {
+    const data = fs.readFileSync(historyFile, 'utf-8')
     return JSON.parse(data)
   } catch (e) {
     return []
@@ -231,18 +230,15 @@ export const getHistory = () => {
 }
 
 export const saveHistory = (history: any[]) => {
-  if (!fs.existsSync(dataDir)) {
-    fs.mkdirSync(dataDir, { recursive: true })
-  }
-  fs.writeFileSync(historyFile, JSON.stringify(history, null, 4), 'utf-8')
+  return safeWrite(historyFile, history)
 }
 
 export const getInvitations = () => {
   if (!fs.existsSync(invitationsFile)) {
     return []
   }
-  const data = fs.readFileSync(invitationsFile, 'utf-8')
   try {
+    const data = fs.readFileSync(invitationsFile, 'utf-8')
     return JSON.parse(data)
   } catch (e) {
     return []
@@ -250,18 +246,15 @@ export const getInvitations = () => {
 }
 
 export const saveInvitations = (invitations: any[]) => {
-  if (!fs.existsSync(dataDir)) {
-    fs.mkdirSync(dataDir, { recursive: true })
-  }
-  fs.writeFileSync(invitationsFile, JSON.stringify(invitations, null, 4), 'utf-8')
+  return safeWrite(invitationsFile, invitations)
 }
 
 export const getTerms = () => {
   if (!fs.existsSync(termsFile)) {
     return { title: '', lastUpdated: '', sections: [] }
   }
-  const data = fs.readFileSync(termsFile, 'utf-8')
   try {
+    const data = fs.readFileSync(termsFile, 'utf-8')
     return JSON.parse(data)
   } catch (e) {
     return { title: '', lastUpdated: '', sections: [] }
@@ -269,9 +262,6 @@ export const getTerms = () => {
 }
 
 export const saveTerms = (terms: any) => {
-  if (!fs.existsSync(dataDir)) {
-    fs.mkdirSync(dataDir, { recursive: true })
-  }
-  fs.writeFileSync(termsFile, JSON.stringify(terms, null, 4), 'utf-8')
+  return safeWrite(termsFile, terms)
 }
 
