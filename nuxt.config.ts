@@ -3,7 +3,6 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
 
-  // Modules
   modules: [
     ['nuxt-gtag', {
       // CHNAGER
@@ -18,7 +17,7 @@ export default defineNuxtConfig({
   ],
 
   site: {
-    url: 'https://cjpn.bj',
+    url: 'https://cjpn-site.netlify.app/',
     name: 'CJPN',
   },
 
@@ -44,9 +43,7 @@ export default defineNuxtConfig({
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        {
-          name: 'description', content: 'Le Creuset des Jeunes de Porto-Novo (CJPN) - Association de jeunesse dynamique œuvrant pour le développement local, la culture et l\'environnement à Porto-Novo, Bénin.'
-        },
+        { name: 'description', content: 'Le Creuset des Jeunes de Porto-Novo (CJPN) - Association de jeunesse dynamique œuvrant pour le développement local, la culture et l\'environnement à Porto-Novo, Bénin.' },
         { name: 'author', content: 'CJPN' },
         { name: 'keywords', content: 'CJPN, Porto-Novo, jeunesse, engagement citoyen, développement durable, culture béninoise, solidarité, innovation sociale, Bénin' },
         { name: 'google-site-verification', content: 'OdKxHpVkBSxk0mj4vD4OTmZPdVi5pWzyCu4QPIMHy9A' },
@@ -54,7 +51,7 @@ export default defineNuxtConfig({
       ],
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
-        { rel: 'canonical', href: 'https://cjpn.bj' },
+        { rel: 'canonical', href: 'https://cjpn-site.netlify.app/' },
         {
           rel: 'stylesheet',
           href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap'
